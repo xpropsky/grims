@@ -1,7 +1,7 @@
 $clients = [ordered]@{
   'Grim Client' = @('auth.grimclient.p', 'grimclient.pl', 'eu.grimclient.')
   'RWD Client'  = @('RWD-Client', 'RWD Client', 'rwd_fakelag', 'rwd-spotify-media', 'rwd-spotify-lyrics', 'rwd-wallpaper/', 'class_113671_rwd', 'climb2.ogg_rwd', 'method_98341_rwd')
-  'DoomsDay'    = @('doomsdayclient.com', 'doomsdayclient.xyz', '--doomsdayargs=', 'com.doomsday:tweaker', 'com/doomsday/tweaker', 'DoomsDay loaded successfully')
+  'DoomsDay'    = @('doomsdayclient.com', 'doomsdayclient.xyz', '--doomsdayargs=', 'com.doomsday:tweaker', 'com/doomsday/tweaker', 'DoomsDay loaded successfully', '--doomsdayversion=', 'doomsdayclient.com/download/', 'doomsday-fabric-mc', 'doomsday_natives', 'Failed to create DoomsDay instance', 'DoomsDay is already loaded', 'DoomsDay load error:', 'DoomsDay internal error:')
 }
 $patterns = @($clients.Values | ForEach-Object { $_ })
 
