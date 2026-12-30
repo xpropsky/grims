@@ -1,9 +1,9 @@
-# Skan pamieci Minecrafta (tylko odczyt). Uruchom jako administrator.
-$grim = @(
-  'auth.grimclient.pl','auth.grimclient.p','grimclient.pl0Y0','grimclient.pl')
-$rwd = @('RWD-Client','class_113671_rwd','climb2.ogg_rwd','rwd','method_98341_rwd','rwd-spotify-media','rwd_fakelag','rwDDDD')
-$clients = [ordered]@{ 'Grim Client' = $grim; 'RWD Client' = $rwd }
-$patterns = $grim + $rwd
+$clients = [ordered]@{
+  'Grim Client' = @('auth.grimclient.p', 'grimclient.pl', 'eu.grimclient.')
+  'RWD Client'  = @('RWD-Client', 'RWD Client', 'rwd_fakelag', 'rwd-spotify-media', 'rwd-spotify-lyrics', 'rwd-wallpaper/', 'class_113671_rwd', 'climb2.ogg_rwd', 'method_98341_rwd')
+  'DoomsDay'    = @('doomsdayclient.com', 'doomsdayclient.xyz', '--doomsdayargs=', 'com.doomsday:tweaker', 'com/doomsday/tweaker', 'DoomsDay loaded successfully')
+}
+$patterns = @($clients.Values | ForEach-Object { $_ })
 
 Add-Type @"
 using System;
@@ -39,7 +39,7 @@ $buf = New-Object byte[] ($chunk + $overlap)
 
 foreach ($p in $procs) {
   Write-Host "`nSkanuje PID $($p.Id) ($($p.ProcessName))..."
-  # QUERY_INFORMATION | VM_READ
+
   $h = [Mem]::OpenProcess(0x0410, $false, $p.Id)
   if ($h -eq [IntPtr]::Zero) { Write-Host 'Brak dostepu do procesu.'; continue }
 
@@ -51,7 +51,7 @@ foreach ($p in $procs) {
   while ([Mem]::VirtualQueryEx($h, [IntPtr]$addr, [ref]$mbi, $size) -ne [IntPtr]::Zero) {
     [long]$base = $mbi.BaseAddress.ToInt64()
     [long]$len = $mbi.RegionSize.ToInt64()
-    # MEM_COMMIT, bez PAGE_GUARD i PAGE_NOACCESS
+
     if ($mbi.State -eq 0x1000 -and -not ($mbi.Protect -band 0x101)) {
       for ([long]$off = 0; $off -lt $len; $off += $chunk) {
         $n = [Math]::Min([long]($chunk + $overlap), $len - $off)
@@ -76,8 +76,8 @@ foreach ($p in $procs) {
   }
   [void][Mem]::CloseHandle($h)
 
-  $p.Modules | Where-Object { $_.ModuleName -match 'grim|rwd' } |
-    ForEach-Object { Write-Host "ZALADOWANY MODUL: $($_.FileName)" -ForegroundColor Red }
+  $p.Modules | Where-Object { $_.ModuleName -match 'grim|rwd|doomsday' } |
+    ForEach-Object { Write-Host "PODEJRZANY MODUL: $($_.FileName)" -ForegroundColor Red }
 
   foreach ($name in $clients.Keys) {
     $list = $clients[$name]
