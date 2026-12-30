@@ -1,7 +1,10 @@
 $clients = [ordered]@{
   'Grim Client' = @('auth.grimclient.p', 'grimclient.pl', 'eu.grimclient.')
   'RWD Client'  = @('RWD-Client', 'RWD Client', 'rwd_fakelag', 'rwd-spotify-media', 'rwd-spotify-lyrics', 'rwd-wallpaper/', 'class_113671_rwd', 'climb2.ogg_rwd', 'method_98341_rwd')
-  'DoomsDay'    = @('doomsdayclient.com', 'doomsdayclient.xyz', '--doomsdayargs=', 'com.doomsday:tweaker', 'com/doomsday/tweaker', 'DoomsDay loaded successfully', '--doomsdayversion=', 'doomsdayclient.com/download/', 'doomsday-fabric-mc', 'doomsday_natives', 'Failed to create DoomsDay instance', 'DoomsDay is already loaded', 'DoomsDay load error:', 'DoomsDay internal error:')
+  'Wurst Client' = @('net/wurstclient', 'net.wurstclient', 'wurst.mixins.json', 'wurst.accesswidener', 'wurst:pipeline/', '$wurst$', 'assets/wurst/', 'Wurst Client ')
+  'Vape '= @('com/sun/jna/z/Main')
+  'Ventura Client' = @('Tecnessino/Retard/Ventura', 'Tecnessino.Retard.Ventura', 'TeamVentura')
+  'DoomsDay'    = @('doomsdayclient.com', 'doomsdayclient.xyz', '--doomsdayargs=', 'com.doomsday:tweaker', 'com/doomsday/tweaker', 'DoomsDay loaded successfully')
 }
 $patterns = @($clients.Values | ForEach-Object { $_ })
 
@@ -76,7 +79,7 @@ foreach ($p in $procs) {
   }
   [void][Mem]::CloseHandle($h)
 
-  $p.Modules | Where-Object { $_.ModuleName -match 'grim|rwd|doomsday' } |
+  $p.Modules | Where-Object { $_.ModuleName -match 'grim|rwd|doomsday|wurst|ventura' } |
     ForEach-Object { Write-Host "PODEJRZANY MODUL: $($_.FileName)" -ForegroundColor Red }
 
   foreach ($name in $clients.Keys) {
